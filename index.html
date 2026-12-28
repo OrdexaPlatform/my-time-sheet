@@ -83,19 +83,21 @@
   /* calendar */
   .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .dayhead{text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding:4px 0 6px}
-  .day{background:#f9fcff;border:1px solid #e8eff9;border-radius:12px;min-height:74px;
-    padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .day{background:#f9fcff;border:1px solid #e8eff9;border-radius:12px;min-height:80px;
+    padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;cursor:pointer;
+    overflow:hidden}
   .day:active{transform:scale(.95);background:#eef5ff}
   .day.empty{background:transparent;border:none;cursor:default}
   .day.today{outline:2px solid var(--blue);outline-offset:-2px;background:#f2f8ff}
   .num{font-weight:800;font-size:12.5px;color:var(--ink)}
-  .day .status{font-size:9px;font-weight:700;padding:3px 4px;border-radius:7px;margin-top:5px;
-    width:100%;text-align:center;line-height:1.25}
+  .day .status{font-size:8.5px;font-weight:700;padding:3px 2px;border-radius:7px;margin-top:5px;
+    width:100%;text-align:center;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .present{background:#d5f0e4;color:#0a6b44}
   .annual{background:#dbeafe;color:#1a4e9e}
   .official{background:#fef3c7;color:#8b6900}
   .absent{background:#fee2e2;color:#a51d1d}
-  .extra{font-size:8px;color:#4b5e7a;margin-top:3px;text-align:center;line-height:1.35;font-weight:600}
+  .extra{font-size:8.5px;color:#4b5e7a;margin-top:3px;text-align:center;line-height:1.3;font-weight:600;
+    max-width:100%;overflow:hidden;word-break:break-word}
   .status-empty{font-size:8px;color:#8ba6cc;margin-top:5px}
 
   /* forms & buttons */
@@ -382,7 +384,12 @@
     set('officialCount', official);
     set('lateCount', late);
     set('hoursCount', fmtNum(hours));
-    set('deductVal', deduction ? '- ' + fmtMoney(deduction) : fmtMoney(0));
+    var dv = document.getElementById('deductVal');
+    if(deduction){
+      dv.innerHTML = '<span dir="ltr" style="unicode-bidi:isolate">-' + fmtMoney(deduction) + '</span>';
+    } else {
+      dv.textContent = fmtMoney(0);
+    }
     set('transportCount', transport);
     var lv = document.getElementById('leaveVal');
     lv.textContent = fmtNum(s.leave) + ' يوم';
@@ -429,11 +436,11 @@
       if(rec){
         html += '<div class="status ' + rec.type + '">' + (TYPES[rec.type] || '—') + '</div>';
         var ex = [];
-        if(rec.late) ex.push('🌙 سهر');
-        if(rec.transport) ex.push('🚌 مواصلات');
-        if(rec.hours) ex.push(rec.hours + ' س');
+        if(rec.late) ex.push('🌙');
+        if(rec.transport) ex.push('🚌');
+        if(rec.hours) ex.push(rec.hours + 'س');
         if(rec.type === 'official' && rec.holidayName) ex.push(rec.holidayName);
-        if(ex.length) html += '<div class="extra">' + escapeHtml(ex.join(' • ')) + '</div>';
+        if(ex.length) html += '<div class="extra">' + escapeHtml(ex.join(' ')) + '</div>';
       } else {
         html += '<div class="status-empty">اضغط للتسجيل</div>';
       }
