@@ -230,6 +230,7 @@
   var KEY = 'myTimeSheet_v1';
   var OLD_KEY = 'salaryTracker_v1';
   var TYPES = { present:'حاضر', annual:'إجازة سنوية', absent:'غياب', official:'إجازة رسمية' };
+  var SHORT = { present:'حاضر', annual:'سنوية', absent:'غياب', official:'رسمية' };
   var DEFAULTS = {
     version: 1,
     settings: { base: 5000, late: 75, transport: 60, leave: 12, startDay: 21, endDay: 20 },
@@ -434,7 +435,7 @@
 
       var html = '<div class="num">' + cur.getDate() + '</div>';
       if(rec){
-        html += '<div class="status ' + rec.type + '">' + (TYPES[rec.type] || '—') + '</div>';
+        html += '<div class="status ' + rec.type + '">' + (SHORT[rec.type] || '—') + '</div>';
         var ex = [];
         if(rec.late) ex.push('🌙');
         if(rec.transport) ex.push('🚌');
